@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FamilyFilter Settings</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; color: #333; }
+    h1 { color: #d93025; }
+    .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 20px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+    .item:last-child { border-bottom: none; }
+    button.remove-btn { background: #fce8e6; color: #c5221f; border: 1px solid #f5c2c7; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+    button.remove-btn:hover { background: #f8d7da; }
+    .password-section { background: #e8f0fe; }
+    input[type="password"], input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 200px; }
+    button.primary { background: #1a73e8; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; }
+    .hidden { display: none; }
+    .list-container { max-height: 300px; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <h1>FamilyFilter Settings</h1>
+
+  <section id="setup-password-section" class="card hidden">
+    <h2>Set Parent Password</h2>
+    <p>Please set a password to manage the filters. You will need this to remove sites from the blocklist.</p>
+    <input type="password" id="new-password" placeholder="New Password">
+    <button id="set-password-btn" class="primary">Set Password</button>
+  </section>
+
+  <section id="main-section" class="card">
+    <h2>Blocklist</h2>
+    <div style="margin-bottom: 10px;">
+        <input type="text" id="add-block-input" placeholder="e.g. example.com">
+        <button id="add-block-btn" class="primary">Add</button>
+    </div>
+    <div id="blocklist-items" class="list-container">
+      <!-- Items will be injected here -->
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Mode</h2>
+    <p style="font-size:0.95em; color:#444;">Choose how FamilyFilter treats sites.</p>
+    <div style="margin-top:10px;">
+      <label style="display:block; margin-bottom:8px;"><input type="radio" name="mode" id="mode-blacklist" value="blacklist"> <strong>Blacklist (default)</strong> — Sites on the <em>Blocklist</em> are blocked; all other sites are allowed.</label>
+      <label style="display:block;"><input type="radio" name="mode" id="mode-whitelist" value="whitelist"> <strong>Whitelist</strong> — Only sites on the <em>Whitelist</em> are allowed; all other sites are blocked.</label>
+    </div>
+    <p style="font-size:0.85em; color:#666; margin-top:8px;">Switching modes takes effect immediately. When using <strong>Whitelist</strong> mode, make sure to add any required websites (for example, `localhost`) to the whitelist so they remain accessible.</p>
+  </section>
+
+  <section class="card">
+    <h2>Whitelist (Bypass)</h2>
+    <p style="font-size: 0.9em; color: #666;">Sites here will not be blocked even if they match blocklist patterns.</p>
+    <div style="margin-bottom: 10px;">
+        <input type="text" id="add-white-input" placeholder="e.g. educational-site.com">
+        <button id="add-white-btn" class="primary">Add</button>
+    </div>
+    <div id="whitelist-items" class="list-container">
+      <!-- Items will be injected here -->
+    </div>
+  </section>
+
+  <div id="password-modal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; align-items:center; justify-content:center;">
+    <div class="card" style="width: 300px; text-align: center;">
+        <h3>Parent Password Required</h3>
+        <input type="password" id="verify-password" placeholder="Enter Password" style="width: 80%; margin-bottom: 10px;">
+        <div style="display:flex; justify-content: space-around;">
+            <button id="cancel-password-btn">Cancel</button>
+            <button id="confirm-password-btn" class="primary">Confirm</button>
+        </div>
+        <p id="password-error" style="color:red; font-size:12px; margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

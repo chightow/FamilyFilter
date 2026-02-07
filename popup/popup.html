@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { width: 250px; padding: 10px; font-family: sans-serif; }
+    h2 { font-size: 16px; margin: 0 0 10px 0; }
+    button { width: 100%; padding: 8px; cursor: pointer; background: #d93025; color: white; border: none; border-radius: 4px; }
+    button:hover { background: #b71c1c; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    .status { margin-top: 10px; font-size: 12px; color: #555; }
+    .options-link { display: block; margin-top: 15px; font-size: 12px; text-align: center; color: #1a73e8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h2>FamilyFilter</h2>
+  <div id="domain-info">
+    <p id="current-domain" style="font-weight: bold; overflow-wrap: break-word;"></p>
+    <button id="block-btn">Block this Site</button>
+  </div>
+  <div class="status" id="status-msg"></div>
+  <a href="#" id="open-options" class="options-link">Manage Filter / Set Password</a>
+  <script src="popup.js"></script>
+</body>
+</html>
