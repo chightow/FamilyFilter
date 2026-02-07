@@ -52,19 +52,3 @@ If you prefer the console method, the `mode` key in `chrome.storage.local` still
 
 **Data & Privacy**
 - All data is stored locally in your browser via `chrome.storage.local` and never transmitted outside your machine.
-
-**Troubleshooting**
-- If icons do not load, confirm image files exist in `icons/` (e.g. `icon128.png`).
-- If a blocked site still loads, open `chrome://extensions/`, refresh the FamilyFilter extension, then reload the page.
-- To reset lists and password from scratch, open the Options page console and run:
-
-```javascript
-chrome.storage.local.set({ blocklist: [], whitelist: [], password: null, mode: 'blacklist' }, () => console.log('FamilyFilter reset'));
-```
-
-**Development notes / TODO**
-- Consider adding a UI toggle on the Options page to switch between `whitelist` and `blacklist` modes (currently can be toggled via the console as shown above).
-
----
-
-If you want, I can add a UI control to `options/options.html` to toggle Whitelist Mode directly from the Options page. Would you like me to implement that now?
